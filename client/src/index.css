@@ -44,6 +44,7 @@
 }
 
 body { background: var(--ui-page); color: var(--ui-text); }
+.overflow-x-auto { -webkit-overflow-scrolling: touch; }
 button, input, select, textarea { font: inherit; }
 button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
   outline: 3px solid #9b85eb;

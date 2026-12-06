@@ -34,3 +34,13 @@ export function optimizeImage(url, width = 600) {
   return url;
 }
 
+/** Deliver square, face-focused Cloudinary renditions for small profile photos. */
+export function optimizeAvatar(url, size = 96) {
+  if (!url || typeof url !== "string") return "/skillio.png";
+  if (url.includes("res.cloudinary.com") && url.includes("/upload/")) {
+    const transform = `f_auto,q_auto,w_${size},h_${size},c_fill,g_face`;
+    return url.replace("/upload/", `/upload/${transform}/`);
+  }
+  return optimizeImage(url, size * 2);
+}
+

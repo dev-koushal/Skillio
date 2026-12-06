@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from "react";
+import { optimizeAvatar } from "../utils/imageOptimizer";
 import {
   User,
   Mail,
@@ -347,7 +348,7 @@ function Profile() {
                 <div className="w-24 h-24 rounded-full overflow-hidden bg-[#eff6ff] border-2 border-[#1e3a8a]/30 flex items-center justify-center text-3xl font-bold text-[#1e3a8a] shadow-xs shrink-0">
                   {userData.profilePicture ? (
                     <img
-                      src={userData.profilePicture}
+                      src={optimizeAvatar(userData.profilePicture, 192)}
                       alt={userData.name}
                       className="w-full h-full object-cover"
                     />

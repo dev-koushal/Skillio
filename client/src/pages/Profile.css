@@ -9,6 +9,7 @@
 .profile-name { overflow-wrap: anywhere; }
 .profile-detail-card { min-width: 0; }
 .profile-academy-card { overflow: visible; }
+.profile-quick-actions { min-height: 60px; }
 .profile-modal-sheet { padding-bottom: max(1.5rem, env(safe-area-inset-bottom)); }
 .profile-page .profile-back-link:focus-visible,
 .profile-page button:focus-visible { outline: 3px solid color-mix(in srgb, var(--profile-accent) 38%, white); outline-offset: 3px; }

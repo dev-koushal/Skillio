@@ -29,6 +29,7 @@ import { useTenant } from "../context/TenantContext";
 import { canUseEducatorWorkspace } from "../auth/permissions";
 import MobileBottomNav from "./common/MobileBottomNav";
 import { performLogout } from "../services/authStorage";
+import { optimizeAvatar } from "../utils/imageOptimizer";
 
 function Navbar({ currentInstitution = null, studentHome = false }) {
   const { userData } = useSelector((state) => state.user);
@@ -246,7 +247,7 @@ function Navbar({ currentInstitution = null, studentHome = false }) {
                   <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-full overflow-hidden bg-[#5b3cc4] flex items-center justify-center text-xs sm:text-sm font-bold text-white shadow-xs">
                     {userData?.profilePicture ? (
                       <img
-                        src={userData.profilePicture}
+                        src={optimizeAvatar(userData.profilePicture, 96)}
                         alt={userData.name}
                         className="w-full h-full object-cover"
                       />
@@ -451,7 +452,7 @@ function Navbar({ currentInstitution = null, studentHome = false }) {
               >
                 <div className="w-8 h-8 rounded-full overflow-hidden bg-[#5b3cc4] flex items-center justify-center text-xs font-bold text-white shadow-xs">
                   {userData?.profilePicture ? (
-                    <img src={userData.profilePicture} alt={userData.name} className="w-full h-full object-cover" />
+                    <img src={optimizeAvatar(userData.profilePicture, 96)} alt={userData.name} className="w-full h-full object-cover" />
                   ) : (
                     userData?.name?.charAt(0)?.toUpperCase() || "U"
                   )}
@@ -507,7 +508,7 @@ function Navbar({ currentInstitution = null, studentHome = false }) {
                     <div className="flex items-center gap-3 min-w-0">
                       <div className="w-10 h-10 rounded-full overflow-hidden bg-[#5b3cc4] text-white flex items-center justify-center font-bold text-xs shadow-xs shrink-0">
                         {userData?.profilePicture ? (
-                          <img src={userData.profilePicture} alt={userData.name} className="w-full h-full object-cover" />
+                          <img src={optimizeAvatar(userData.profilePicture, 96)} alt={userData.name} className="w-full h-full object-cover" />
                         ) : (
                           userData?.name?.charAt(0)?.toUpperCase() || "U"
                         )}
@@ -741,7 +742,7 @@ function Navbar({ currentInstitution = null, studentHome = false }) {
               >
                 <div className="w-11 h-11 rounded-full overflow-hidden bg-[#5b3cc4] text-white flex items-center justify-center font-bold text-sm shadow-xs shrink-0">
                   {userData?.profilePicture ? (
-                    <img src={userData.profilePicture} alt={userData.name} className="w-full h-full object-cover" />
+                    <img src={optimizeAvatar(userData.profilePicture, 96)} alt={userData.name} className="w-full h-full object-cover" />
                   ) : (
                     userData?.name?.charAt(0)?.toUpperCase() || "U"
                   )}
